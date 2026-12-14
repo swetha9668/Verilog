@@ -1,0 +1,93 @@
+#! /usr/bin/vvp
+:ivl_version "12.0 (stable)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/system.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_sys.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_textio.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/v2005_math.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/va_math.vpi";
+S_0x63b41615d490 .scope module, "tb_fs_using_hs" "tb_fs_using_hs" 2 1;
+ .timescale 0 0;
+v0x63b4161af360_0 .var "a", 0 0;
+v0x63b4161af450_0 .var "b", 0 0;
+v0x63b4161af560_0 .net "borrow", 0 0, L_0x63b4161afe10;  1 drivers
+v0x63b4161af600_0 .var "c", 0 0;
+v0x63b4161af6f0_0 .net "diff", 0 0, L_0x63b4161afb40;  1 drivers
+v0x63b4161af830_0 .var/i "i", 31 0;
+S_0x63b41615d620 .scope module, "dut" "full_subtractor" 2 6, 3 1 0, S_0x63b41615d490;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "a";
+    .port_info 1 /INPUT 1 "b";
+    .port_info 2 /INPUT 1 "c";
+    .port_info 3 /OUTPUT 1 "diff";
+    .port_info 4 /OUTPUT 1 "borrow";
+L_0x63b4161afe10 .functor OR 1, L_0x63b4161af9f0, L_0x63b4161afd10, C4<0>, C4<0>;
+v0x63b4161aecb0_0 .net "a", 0 0, v0x63b4161af360_0;  1 drivers
+v0x63b4161aed70_0 .net "b", 0 0, v0x63b4161af450_0;  1 drivers
+v0x63b4161aee40_0 .net "borrow", 0 0, L_0x63b4161afe10;  alias, 1 drivers
+v0x63b4161aef10_0 .net "br1", 0 0, L_0x63b4161af9f0;  1 drivers
+v0x63b4161aefe0_0 .net "br2", 0 0, L_0x63b4161afd10;  1 drivers
+v0x63b4161af0d0_0 .net "c", 0 0, v0x63b4161af600_0;  1 drivers
+v0x63b4161af1a0_0 .net "d1", 0 0, L_0x63b4161af8d0;  1 drivers
+v0x63b4161af290_0 .net "diff", 0 0, L_0x63b4161afb40;  alias, 1 drivers
+S_0x63b416198ac0 .scope module, "hs1" "half_subtractor" 3 6, 4 1 0, S_0x63b41615d620;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "a";
+    .port_info 1 /INPUT 1 "b";
+    .port_info 2 /OUTPUT 1 "d";
+    .port_info 3 /OUTPUT 1 "br";
+L_0x63b4161af8d0 .functor XOR 1, v0x63b4161af360_0, v0x63b4161af450_0, C4<0>, C4<0>;
+L_0x63b4161af960 .functor NOT 1, v0x63b4161af360_0, C4<0>, C4<0>, C4<0>;
+L_0x63b4161af9f0 .functor AND 1, L_0x63b4161af960, v0x63b4161af450_0, C4<1>, C4<1>;
+v0x63b416198d10_0 .net *"_ivl_2", 0 0, L_0x63b4161af960;  1 drivers
+v0x63b4161ae240_0 .net "a", 0 0, v0x63b4161af360_0;  alias, 1 drivers
+v0x63b4161ae300_0 .net "b", 0 0, v0x63b4161af450_0;  alias, 1 drivers
+v0x63b4161ae3a0_0 .net "br", 0 0, L_0x63b4161af9f0;  alias, 1 drivers
+v0x63b4161ae460_0 .net "d", 0 0, L_0x63b4161af8d0;  alias, 1 drivers
+S_0x63b4161ae5f0 .scope module, "hs2" "half_subtractor" 3 7, 4 1 0, S_0x63b41615d620;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "a";
+    .port_info 1 /INPUT 1 "b";
+    .port_info 2 /OUTPUT 1 "d";
+    .port_info 3 /OUTPUT 1 "br";
+L_0x63b4161afb40 .functor XOR 1, L_0x63b4161af8d0, v0x63b4161af600_0, C4<0>, C4<0>;
+L_0x63b4161afc80 .functor NOT 1, L_0x63b4161af8d0, C4<0>, C4<0>, C4<0>;
+L_0x63b4161afd10 .functor AND 1, L_0x63b4161afc80, v0x63b4161af600_0, C4<1>, C4<1>;
+v0x63b4161ae860_0 .net *"_ivl_2", 0 0, L_0x63b4161afc80;  1 drivers
+v0x63b4161ae940_0 .net "a", 0 0, L_0x63b4161af8d0;  alias, 1 drivers
+v0x63b4161aea00_0 .net "b", 0 0, v0x63b4161af600_0;  alias, 1 drivers
+v0x63b4161aeaa0_0 .net "br", 0 0, L_0x63b4161afd10;  alias, 1 drivers
+v0x63b4161aeb40_0 .net "d", 0 0, L_0x63b4161afb40;  alias, 1 drivers
+    .scope S_0x63b41615d490;
+T_0 ;
+    %vpi_call 2 9 "$monitor", "time=%0t a=%b b=%b c=%b diff=%b borrow=%b", $time, v0x63b4161af360_0, v0x63b4161af450_0, v0x63b4161af600_0, v0x63b4161af6f0_0, v0x63b4161af560_0 {0 0 0};
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x63b4161af830_0, 0, 32;
+T_0.0 ;
+    %load/vec4 v0x63b4161af830_0;
+    %cmpi/s 8, 0, 32;
+    %jmp/0xz T_0.1, 5;
+    %load/vec4 v0x63b4161af830_0;
+    %pad/s 3;
+    %split/vec4 1;
+    %store/vec4 v0x63b4161af600_0, 0, 1;
+    %split/vec4 1;
+    %store/vec4 v0x63b4161af450_0, 0, 1;
+    %store/vec4 v0x63b4161af360_0, 0, 1;
+    %delay 10, 0;
+    %load/vec4 v0x63b4161af830_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x63b4161af830_0, 0, 32;
+    %jmp T_0.0;
+T_0.1 ;
+    %vpi_call 2 16 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 5;
+    "N/A";
+    "<interactive>";
+    "tb_fs_using_hs.v";
+    "full_subtractor.v";
+    "half_subtractor.v";
